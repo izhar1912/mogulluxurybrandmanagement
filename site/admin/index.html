@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Mogul — Admin</title>
+<link rel="icon" href="../images/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/client-first.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+
+<!-- Sign in -->
+<main class="login_component" id="login" hidden>
+  <div class="login_art" aria-hidden="true">
+    <img src="../images/brand/mlbm-symbol.svg" alt="">
+  </div>
+  <form class="login_card" id="login-form" novalidate>
+    <img class="login_logo" src="../images/brand/mlbm-logo-light.svg" alt="Mogul">
+    <h1 class="login_title">Client desk</h1>
+    <p class="login_text">Sign in to view and manage inquiries and subscribers.</p>
+    <label class="field_label" for="login-password">Password</label>
+    <div class="login_password">
+      <input class="field_input is-dark" id="login-password" type="password" autocomplete="current-password" required autofocus>
+      <button type="button" class="login_reveal" aria-label="Show password" data-reveal-password>Show</button>
+    </div>
+    <p class="login_error" role="alert"></p>
+    <button class="admin-button is-gold is-wide" type="submit"><span>Sign in</span></button>
+  </form>
+</main>
+
+<!-- Dashboard -->
+<div class="dash_component" id="dash" hidden>
+  <aside class="dash_sidebar">
+    <a class="dash_brand" href="../index.html" title="View website"><img src="../images/brand/mlbm-logo-light.svg" alt="Mogul"></a>
+    <nav class="dash_nav" aria-label="Sections">
+      <button class="dash_nav-link is-active" type="button" data-view="project">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.5"/><path d="M4 9h16M9 13h6" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Project inquiries</span><b class="dash_nav-count" data-count="project">0</b></button>
+      <button class="dash_nav-link" type="button" data-view="subscribe">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18v12H3z" stroke="currentColor" stroke-width="1.5"/><path d="m3 7 9 6 9-6" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Email subscribers</span><b class="dash_nav-count" data-count="subscribe">0</b></button>
+      <button class="dash_nav-link" type="button" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="11" width="14" height="10" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span>Password</span></button>
+    </nav>
+    <div class="dash_sidebar-foot">
+      <a class="dash_side-link" href="../index.html" target="_blank" rel="noopener">View website ↗</a>
+      <button class="dash_side-link" type="button" id="logout">Sign out</button>
+    </div>
+  </aside>
+
+  <main class="dash_main">
+    <header class="dash_header">
+      <div>
+        <p class="dash_eyebrow" id="view-eyebrow">Client desk</p>
+        <h1 class="dash_title" id="view-title">Project inquiries</h1>
+      </div>
+      <div class="dash_header-actions">
+        <button class="admin-button is-ghost" type="button" id="refresh" title="Refresh" data-entries-only><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Refresh</span></button>
+        <button class="admin-button is-gold" type="button" id="add-entry" data-entries-only><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Add entry</span></button>
+      </div>
+    </header>
+
+    <section class="dash_stats" id="stats" data-entries-only aria-label="Summary"></section>
+
+    <section class="dash_panel" id="entries" data-entries-only>
+      <div class="dash_toolbar">
+        <label class="dash_search"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span class="sr-only">Search entries</span><input type="search" id="search" placeholder="Search name, email, company…"></label>
+        <select class="field_input is-select" id="status-filter" aria-label="Filter by status"></select>
+        <div class="dash_toolbar-end">
+          <span class="dash_selected" id="selected-count" hidden></span>
+          <button class="admin-button is-danger" type="button" id="delete-selected" hidden>Delete selected</button>
+          <button class="admin-button is-ghost" type="button" id="export">Export CSV</button>
+        </div>
+      </div>
+      <div class="dash_table-wrap">
+        <table class="dash_table" id="table">
+          <thead></thead>
+          <tbody></tbody>
+        </table>
+        <div class="dash_empty" id="empty" hidden>
+          <img src="../images/brand/mlbm-symbol.svg" alt="" aria-hidden="true">
+          <p class="dash_empty-title">Nothing here yet</p>
+          <p class="dash_empty-text">New entries appear here as soon as someone submits the form.</p>
+        </div>
+      </div>
+      <p class="dash_footnote" id="footnote"></p>
+    </section>
+
+    <section class="dash_panel dash_settings" id="settings" hidden>
+      <form class="settings_card" id="password-form" novalidate>
+        <h2 class="settings_title">Change password</h2>
+        <p class="settings_text">Use at least 8 characters. Everyone signed in will need the new password next time.</p>
+        <label class="field_label" for="pw-current">Current password</label>
+        <input class="field_input" id="pw-current" type="password" autocomplete="current-password" required>
+        <label class="field_label" for="pw-next">New password</label>
+        <input class="field_input" id="pw-next" type="password" autocomplete="new-password" minlength="8" required>
+        <div class="pw_meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <label class="field_label" for="pw-confirm">Confirm new password</label>
+        <input class="field_input" id="pw-confirm" type="password" autocomplete="new-password" minlength="8" required>
+        <p class="settings_status" role="status" aria-live="polite"></p>
+        <button class="admin-button is-dark" type="submit"><span>Update password</span></button>
+      </form>
+    </section>
+  </main>
+</div>
+
+<!-- Entry drawer (view + edit) -->
+<div class="drawer_component" id="drawer" hidden>
+  <div class="drawer_backdrop" data-drawer-close></div>
+  <aside class="drawer_panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+    <header class="drawer_head">
+      <div><p class="dash_eyebrow" id="drawer-eyebrow"></p><h2 class="drawer_title" id="drawer-title"></h2></div>
+      <button class="drawer_close" type="button" data-drawer-close aria-label="Close">×</button>
+    </header>
+    <form class="drawer_body" id="drawer-form" novalidate></form>
+    <footer class="drawer_foot">
+      <button class="admin-button is-danger is-ghost" type="button" id="drawer-delete">Delete</button>
+      <span class="drawer_status" role="status" aria-live="polite"></span>
+      <button class="admin-button is-ghost" type="button" id="drawer-edit">Edit</button>
+      <button class="admin-button is-dark" type="submit" form="drawer-form" id="drawer-save" hidden><span>Save</span></button>
+    </footer>
+  </aside>
+</div>
+
+<!-- Confirm -->
+<div class="confirm_component" id="confirm" hidden>
+  <div class="drawer_backdrop"></div>
+  <div class="confirm_card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <h2 class="confirm_title" id="confirm-title">Delete entry?</h2>
+    <p class="confirm_text" id="confirm-text">This can't be undone.</p>
+    <div class="confirm_actions">
+      <button class="admin-button is-ghost" type="button" data-confirm="no">Cancel</button>
+      <button class="admin-button is-danger" type="button" data-confirm="yes">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast_component" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

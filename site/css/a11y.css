@@ -1,0 +1,114 @@
+/* Accessibility menu. Sizes are in px on purpose, so "Bigger Text" never resizes the menu itself. */
+@font-face { font-family: "OpenDyslexic"; src: url("../fonts/opendyslexic-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "OpenDyslexic"; src: url("../fonts/opendyslexic-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+.ax, .ax-fab, .ax-tip {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.35; letter-spacing: normal; word-spacing: normal; text-align: left;
+}
+.ax-fab, .ax { position: fixed; right: 16px; bottom: 16px; }
+.ax-fab {
+  z-index: 1000; width: 60px; height: 60px; min-height: 0; padding: 0; border-radius: 50%;
+  display: grid; place-items: center; background: #141311; color: #fff;
+  border: 3px solid #fff; box-shadow: 0 0 0 2px #141311, 0 6px 20px #0005;
+}
+.ax-fab svg { width: 36px; height: 36px; }
+.ax {
+  z-index: 1001; bottom: 90px; width: min(400px, calc(100vw - 24px)); max-height: calc(100vh - 106px); max-height: calc(100dvh - 106px);
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 18px;
+  background: #f2f2f2; color: #141311; border: 1px solid #bbb; box-shadow: 0 14px 44px #0006; font-size: 15px;
+}
+.ax[hidden], .ax-fab[hidden], .ax [hidden], .ax-tip[hidden] { display: none; }
+.ax-left { left: 16px; right: auto; }
+.ax.ax-top { top: 90px; bottom: auto; }
+.ax-fab.ax-top { top: 16px; bottom: auto; }
+.ax button { min-height: 0; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+.ax :focus-visible { outline: 3px solid #141311; outline-offset: 2px; }
+.ax-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 18px; background: #141311; color: #fff; }
+.ax .ax-head h2 { margin: 0; font: 700 17px/1.3 system-ui, sans-serif; letter-spacing: normal; }
+.ax .ax-close { width: 42px; height: 42px; flex: none; border-radius: 50%; background: none; border: 2px solid #fff; color: #fff; font-size: 24px; line-height: 1; }
+.ax .ax-head :focus-visible { outline-color: #fff; }
+.ax-body { overflow-y: auto; overscroll-behavior: contain; padding: 16px 18px; flex: 1; min-height: 0; }
+.ax .ax-wide { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #141311; color: #fff; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 10px; }
+.ax-help { margin: 10px 0 0; padding: 12px 14px 12px 30px; background: #fff; border-radius: 12px; }
+.ax .ax-switch { width: 100%; display: flex; justify-content: space-between; align-items: center; background: none; border: 0; padding: 16px 4px; }
+.ax-track { width: 62px; height: 32px; border-radius: 20px; border: 2px solid #141311; background: #fff; padding: 3px; }
+.ax-track::after { content: ""; display: block; width: 22px; height: 22px; border-radius: 50%; background: #141311; transition: transform .2s; }
+[aria-checked="true"] .ax-track { background: #141311; }
+[aria-checked="true"] .ax-track::after { background: #fff; transform: translateX(30px); }
+.ax-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ax .ax-tile { min-height: 122px; padding: 14px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; background: #fff; border: 2px solid #fff; border-radius: 12px; }
+.ax .ax-tile[data-on="true"] { border-color: #141311; box-shadow: inset 0 0 0 1px #141311; font-weight: 700; }
+.ax-tile svg { width: 34px; height: 34px; }
+.ax-df { font: 700 32px/34px Georgia, serif; }
+.ax-steps { display: flex; gap: 4px; }
+.ax-steps i { width: 22px; height: 6px; border-radius: 4px; background: #ccc; }
+.ax-steps i.on { background: #141311; }
+.ax .ax-reset { margin-top: 14px; }
+.ax .ax-more { width: 100%; display: flex; align-items: center; gap: 12px; background: none; border: 0; padding: 14px 4px 0; }
+.ax-gear { width: 44px; height: 44px; flex: none; border-radius: 50%; background: #141311; color: #fff; display: grid; place-items: center; }
+.ax-gear svg { width: 22px; height: 22px; }
+.ax-move { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ax .ax-move button { padding: 11px; background: #fff; border: 2px solid #fff; border-radius: 10px; }
+.ax .ax-move button[aria-pressed="true"] { border-color: #141311; font-weight: 700; }
+.ax .ax-move .ax-hide { grid-column: 1 / -1; border-color: #141311; }
+.ax-move p { grid-column: 1 / -1; margin: 0; font-size: 13px; }
+.ax-foot { display: flex; justify-content: space-between; gap: 10px; padding: 14px 18px; background: #fff; border-top: 1px solid #ccc; font-size: 14px; }
+.ax-foot a { font-weight: 700; text-decoration: underline; color: #141311; }
+
+.ax.ax-big { width: min(500px, calc(100vw - 24px)); font-size: 18px; }
+.ax-big .ax-tile { min-height: 150px; }
+.ax-big .ax-tile svg { width: 44px; height: 44px; }
+.ax-big .ax-head h2 { font-size: 21px; }
+.ax-big .ax-foot { font-size: 16px; }
+
+.ax-tip { position: fixed; z-index: 1002; max-width: min(300px, calc(100vw - 16px)); padding: 8px 12px; background: #141311; color: #fff; border: 2px solid #fff; border-radius: 8px; font-size: 15px; pointer-events: none; }
+
+/* Page settings. Filters sit on <html> so fixed and sticky elements keep working. */
+html.ax-text-1 { font-size: 112.5%; }
+html.ax-text-2 { font-size: 125%; }
+html.ax-text-3 { font-size: 140%; }
+html:is([class*="ax-text-"], [class*="ax-space-"], .ax-dyslexia) body { overflow-wrap: anywhere; }
+html:is([class*="ax-text-"], [class*="ax-space-"], .ax-dyslexia) body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { min-width: 0; }
+html.ax-motion main { overflow-x: clip; }
+@media (max-width: 600px) { html:is([class*="ax-text-"], [class*="ax-space-"], .ax-dyslexia) body h1 { font-size: 2rem; } }
+
+html { filter: var(--ax-tone,) var(--ax-sat,); }
+html.ax-contrast-1 { --ax-tone: invert(1) hue-rotate(180deg); background: #fff; }
+html.ax-contrast-2 body { --bone: #fff; --paper: #fff; --fog: #fff; } html.ax-contrast-2 :is(.text-style-muted, .text-style-muted-dark) { opacity: 1 !important; color: inherit !important; }
+html.ax-contrast-1 :is(img, video) { filter: invert(1) hue-rotate(180deg); }
+html.ax-contrast-3 { --ax-tone: contrast(1.25); }
+html.ax-contrast-3 body { --bronze: #4a3307; }
+html.ax-sat-1 { --ax-sat: saturate(.5); }
+html.ax-sat-2 { --ax-sat: saturate(2); }
+html.ax-sat-3 { --ax-sat: grayscale(1); }
+
+html.ax-space-1 body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { letter-spacing: .06em !important; word-spacing: .1em !important; }
+html.ax-space-2 body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { letter-spacing: .1em !important; word-spacing: .16em !important; }
+html.ax-space-3 body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { letter-spacing: .14em !important; word-spacing: .24em !important; }
+html.ax-line-1 body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { line-height: 1.6 !important; }
+html.ax-line-2 body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { line-height: 1.9 !important; }
+html.ax-line-3 body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) * { line-height: 2.3 !important; }
+html.ax-align-1 body :is(h1, h2, h3, h4, p, li, label, summary, figcaption) { text-align: left !important; }
+html.ax-align-2 body :is(h1, h2, h3, h4, p, li, label, summary, figcaption) { text-align: center !important; }
+html.ax-align-3 body :is(h1, h2, h3, h4, p, li, label, summary, figcaption) { text-align: right !important; }
+html.ax-align-4 body :is(h1, h2, h3, h4, p, li, label, summary, figcaption) { text-align: justify !important; }
+
+html.ax-links body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) a { text-decoration: underline !important; text-decoration-thickness: 2px !important; background: #ffe600 !important; color: #000 !important; outline: 2px solid #000; }
+html.ax-images body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component, .popup_component) :is(img, video) { visibility: hidden !important; }
+html.ax-dyslexia body, html.ax-dyslexia body :is(header, main, footer, .page-wrapper, nav, .menu-drawer_component) *, html.ax-dyslexia :is(.ax, .ax-tip, .ax h2) { font-family: "OpenDyslexic", sans-serif !important; }
+html.ax-cursor, html.ax-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M3 2v18l5-4 3 7 4-2-3-6h7z' fill='%23000' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") 6 4, auto !important; }
+html.ax-motion, html.ax-motion *, html.ax-motion *::before, html.ax-motion *::after { scroll-behavior: auto !important; animation-play-state: paused !important; transition: none !important; }
+
+@media (forced-colors: active) { .ax-steps i.on, .ax-track::after { background: CanvasText; } }
+@media print { .ax, .ax-fab, .ax-tip { display: none !important; } }
+
+
+/* Mogul tones */
+.ax .ax-tile[data-on="true"] { border-color: #D6A13A; box-shadow: inset 0 0 0 1px #D6A13A; background: #FBF6EA; }
+.ax-steps i.on { background: #B5832A; }
+.ax-fab { background: #141311; color: #E8E2D6; box-shadow: 0 0 0 2px #D6A13A, 0 6px 20px #0005; z-index: 880; }
+.ax { z-index: 960; }
+.ax-fab:hover { background: #2A2723; }
+@media (max-width: 767px) { .ax-fab { width: 52px; height: 52px; } .ax-fab svg { width: 30px; height: 30px; } }
+html.ax-contrast-2 { --ax-tone: contrast(1.3); }
